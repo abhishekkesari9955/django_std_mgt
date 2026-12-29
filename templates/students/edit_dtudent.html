@@ -1,0 +1,12 @@
+<h2>Edit Student</h2>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <input name="name" value="{{ student.name }}" required>
+    <input name="email" type="email" value="{{ student.email }}" required>
+    <input name="age" type="number" value="{{ student.age }}" required>
+    <input name="course" value="{{ student.course }}" required>
+
+    <button type="submit">Update Student</button>
+</form>

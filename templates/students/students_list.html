@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Management</title>
+</head>
+<body>
+
+    <h1>Student List</h1>
+
+    {% for student in students %}
+        <h3>{{ student.name }}</h3>
+        <p>{{ student.email }}</p>
+        <p>{{ student.course }}</p>
+    {% empty %}
+        <p>No students found.</p>
+    {% endfor %}
+<a href="{% url 'add_student' %}">Add Student</a>
+
+{% for student in students %}
+
+    <h3>{{ student.name }}</h3>
+
+    <a href="{% url 'edit_student' student.id %}">Edit</a>
+
+    <form method="POST"
+          action="{% url 'delete_student' student.id %}">
+        {% csrf_token %}
+        <button type="submit">Delete</button>
+    </form>
+
+{% endfor %}
+</body>
+</html>
