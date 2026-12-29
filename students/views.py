@@ -7,7 +7,7 @@ def student_list(request):
     return render(request, 'students/students_list.html',
                   {'students':students})
 
-print(hello)
+
 def add_student(request):
     if request.method == 'POST':
         Student.objects.create(
